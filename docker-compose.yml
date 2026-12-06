@@ -1,0 +1,5 @@
+services:
+  meme-generator:
+    build: .
+    ports:
+      - "5000:5000"
