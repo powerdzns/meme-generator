@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#EDEBE4">
+  <title>Meme Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="/">MEME<br>GENERATOR</a>
+    <p class="tagline">Naloži sliko.<br>Napiši nekaj neumnega.<br>Ustvari meme.</p>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">MEME<br><span>GENERATOR</span></h1>
+      <p>Ena slika. Dve vrstici.<br>Pa poglejmo.</p>
+    </section>
+
+    <div class="work-area">
+      <section class="form-panel" aria-labelledby="form-title">
+        <div class="panel-heading">
+          <h2 id="form-title">Ustvari meme.</h2>
+          <span class="file-note">JPG / PNG / WEBP, največ 5 MB</span>
+        </div>
+
+        {% if napaka %}<p class="error" role="alert">{{ napaka }}</p>{% endif %}
+
+        <form action="/" method="post" enctype="multipart/form-data">
+          <label class="upload-field" for="slika">
+            <span class="field-name">Naloži sliko</span>
+            <input id="slika" name="slika" type="file" accept="image/jpeg,image/png,image/webp" required>
+          </label>
+
+          <label class="text-field" for="zgornji_tekst">
+            <span class="field-name">Zgornji tekst</span>
+            <input id="zgornji_tekst" name="zgornji_tekst" type="text" placeholder="REKEL SEM, DA GREM ZGODAJ">
+          </label>
+
+          <label class="text-field" for="spodnji_tekst">
+            <span class="field-name">Spodnji tekst</span>
+            <input id="spodnji_tekst" name="spodnji_tekst" type="text" placeholder="DJ PA JE ZAVRTEL TA KOMAD">
+          </label>
+
+          <button type="submit">Ustvari meme </button>
+        </form>
+      </section>
+
+      <section class="result-panel" aria-labelledby="result-title">
+        <div class="panel-heading">
+          <h2 id="result-title">Rezultat.</h2>
+          <span class="output-mark">MEME</span>
+        </div>
+        {% if meme %}
+          <img class="meme-image" src="data:image/png;base64,{{ meme }}" alt="Meme z zgornjim in spodnjim tekstom">
+          <a class="download-link" href="data:image/png;base64,{{ meme }}" download="meme.png">Prenesi PNG </a>
+        {% else %}
+          <div class="empty-output" aria-label="Tukaj se bo prikazal meme">
+            <span>MEME BO<br>TUKAJ.</span>
+            <i aria-hidden="true"></i>
+          </div>
+        {% endif %}
+      </section>
+    </div>
+  </main>
+
+  <footer class="container-footer">Running in Docker container: <strong>{{ ime_kontejnerja }}</strong></footer>
+</body>
+</html>
+
+
